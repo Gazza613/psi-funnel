@@ -2410,7 +2410,7 @@ body.scrolled .nav-inner{height:60px}
     <div class="section-head rv" style="text-align:center">
       <div class="eyebrow" style="justify-content:center">The Team</div>
       <h2 class="rvw">Human command.<br><span class="accent">AI execution.</span></h2>
-      <p class="lede" style="margin-left:auto;margin-right:auto">Twelve strategists and 195 AI agents on every campaign we run, inside our Agency of NOW platform.<br class="br-lg"> Real strategists at the wheel, AI under the hood.</p>
+      <p class="lede" style="margin-left:auto;margin-right:auto">Twelve strategists and <span data-agents>180</span> AI agents on every campaign we run, inside our Agency of NOW platform.<br class="br-lg"> Real strategists at the wheel, AI under the hood.</p>
     </div>
   </div>
   <div class="team-strip rv">
@@ -2433,7 +2433,7 @@ body.scrolled .nav-inner{height:60px}
         </div>
       </div>
     </div>
-    <p class="tm-lbl"><i class="ai" aria-hidden="true"></i>195 AI Agents, led by</p>
+    <p class="tm-lbl"><i class="ai" aria-hidden="true"></i><span data-agents>180</span> AI Agents, led by</p>
     <div class="team-track" aria-label="The GAS AI division">
       <div class="marquee marquee-slow marquee-rev">
         <div class="m-set">
@@ -3382,6 +3382,12 @@ body.scrolled .nav-inner{height:60px}
   },{threshold:.3});
   heroIO.observe(chat);
 })();
+</script>
+<script>
+/* THE LIVE AGENT COUNT (Gary, 6 December 2026, 23:26): read from the studio's one roster (the client-facing total, internal crews never
+   counted), so this page never carries a number typed by hand again. The figure in the page stays if the studio cannot be reached. */
+(function(){try{fetch("https://studio.gasmarketing.co.za/api/public/agents",{mode:"cors"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+if(!d||!(d.agents>0))return;var n=String(d.agents);document.querySelectorAll("[data-agents]").forEach(function(e){e.textContent=n});}).catch(function(){});}catch(e){}})();
 </script>
 </body>
 </html>
